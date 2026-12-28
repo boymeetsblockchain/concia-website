@@ -52,7 +52,7 @@ The theme and utilities live in `src/app.css`; that file is the source of truth.
 
 ### Type
 
-- Hero title: `font-display`, `clamp(2.75rem, 7.8vw, 5.75rem)`, line height 0.95. Sized so each sentence of the tagline fits on one line from tablet up.
+- Hero title: `font-display`, `clamp(2.75rem, 7.8vw, 5.75rem)`, line height 1, so descenders clear the next line. Sized so each sentence of the tagline fits on one line from tablet up.
 - Section titles: `font-display`, `clamp(2rem, 5vw, 3.5rem)`, line height 1.
 - Card titles: `text-xl font-extrabold`. Body: 17px, under 65 characters a line. Nothing under 14px.
 - Sentence case everywhere. No all-caps labels and no numbered eyebrows such as 01, 02, 03.
