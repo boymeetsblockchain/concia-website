@@ -25,7 +25,7 @@
 	// Starts on "Dates held" so the prerendered page already tells the story.
 	let current = $state(1);
 	let announcement = $state('');
-	let twoBed: RoomTag;
+	let twoBed: { swing: () => void };
 
 	const stage = $derived(stages[current]);
 
@@ -61,7 +61,7 @@
 	<p class="sr-only" role="status">{announcement}</p>
 
 	<div class="mr-1.5 grid brutal bg-white sm:grid-cols-[17rem_1fr]">
-		<div class="flex flex-col gap-8 bg-ink px-5 pt-4 pb-5 text-ink sm:justify-between sm:pt-6">
+		<div class="flex flex-col gap-8 bg-ink px-5 pt-4 pb-5 text-ink sm:justify-evenly">
 			<RoomTag bind:this={twoBed} room="2-bed" status={stage.status} tone={stage.tone} large />
 			<div class="hidden grid-cols-3 gap-3 sm:grid">
 				{#each ['Studio', '1-bed', '3-bed'] as room (room)}

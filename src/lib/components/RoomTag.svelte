@@ -24,13 +24,15 @@
 </script>
 
 <div class="flex flex-col items-center">
-	<span class="z-10 size-4 rounded-full border-3 border-white bg-ink" aria-hidden="true"></span>
-	<div bind:this={hanging} class="-mt-2 flex w-full origin-top flex-col items-center">
-		<KeyIcon class={large ? 'w-7 sm:w-10' : 'w-5'} />
+	<div
+		bind:this={hanging}
+		class="flex w-full origin-[50%_14px] flex-col items-center sm:origin-[50%_27px]"
+	>
+		<KeyIcon class={large ? 'w-7 sm:w-14' : 'w-5'} />
 		<div
 			class={[
-				'w-full rounded border-2 border-ink text-center transition-colors duration-150',
-				large ? '-mt-2 px-4 py-3 sm:py-5' : '-mt-1 px-1 py-2',
+				'w-full text-center transition-colors duration-150',
+				large ? 'tag-large -mt-1 px-4 py-3 sm:py-7' : 'tag-small -mt-0.5 px-1 py-2',
 				tones[tone]
 			]}
 		>
@@ -43,3 +45,24 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	/* Clipped top corners, like a luggage tag */
+	.tag-large,
+	.tag-small {
+		clip-path: polygon(
+			var(--cut) 0,
+			calc(100% - var(--cut)) 0,
+			100% var(--cut),
+			100% 100%,
+			0 100%,
+			0 var(--cut)
+		);
+	}
+	.tag-large {
+		--cut: 22px;
+	}
+	.tag-small {
+		--cut: 9px;
+	}
+</style>

@@ -12,4 +12,6 @@
 		stroke-width="2.5"
 		stroke-linejoin="round"
 	/>
+	<!-- The hook it hangs on -->
+	<circle cx="14" cy="13.5" r="2.5" fill="#ff6fb5" />
 </svg>

@@ -1,7 +1,8 @@
 /** Contact details and shared wording. Change them here, never inside a section. */
 export const site = {
 	name: 'Concia',
-	tagline: 'Every guest answered. Every booking held.',
+	/** One entry per sentence, so a line never breaks across two. */
+	tagline: ['Every guest answered.', 'Every booking held.'],
 	description:
 		'Concia is the AI front desk for short-let apartments and small hotels. It answers guests on WhatsApp, holds their dates and confirms payment.',
 	/** Digits only, with country code. Leave empty until the real number is known. */

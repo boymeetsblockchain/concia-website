@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { nav, site } from '#lib/site.ts';
 	import BellIcon from './BellIcon.svelte';
 	import DemoButton from './DemoButton.svelte';
@@ -6,7 +7,7 @@
 
 <header class="border-b-3 border-ink bg-white">
 	<div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
-		<a href="/" class="flex min-h-11 items-center gap-2 font-display text-2xl">
+		<a href={resolve('/')} class="flex min-h-11 items-center gap-2 font-display text-2xl">
 			<BellIcon class="size-9" />{site.name}
 		</a>
 		<nav aria-label="Main" class="ml-auto hidden gap-2 md:flex">
