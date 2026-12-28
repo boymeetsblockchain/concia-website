@@ -11,11 +11,11 @@ Concia is an AI front desk on WhatsApp for short-let apartments and small hotels
 
 ## Before you start
 
-1. If the project exists, read `package.json`, `src/app.css` and `src/lib/site.js`, and follow what is there.
-2. If it doesn't, create a SvelteKit project in `site/` with Svelte 5, Tailwind CSS v4 and `adapter-static`. Prerender every page.
+1. If the project exists, read `package.json`, `src/app.css` and `src/lib/site.ts`, and follow what is there.
+2. The project lives at the repo root: SvelteKit 3, Svelte 5, Tailwind CSS v4 and `adapter-static`. Every page is prerendered.
 3. Use Svelte 5 runes, snippets and `onclick`. Never use `export let`, `$:` or `on:click`.
 4. Self-host fonts with Fontsource: `@fontsource/archivo-black` for headings and `@fontsource-variable/archivo` for everything else.
-5. Keep the name, WhatsApp number, email and demo link in `src/lib/site.js`. Never hard-code them in a section.
+5. Keep the name, WhatsApp number, email and demo link in `src/lib/site.ts`. Never hard-code them in a section.
 
 ## The look
 
@@ -38,83 +38,17 @@ Loud, flat and friendly, like a stack of bright luggage tags. Thick black outlin
 - Inside a section, use white plus at most two accents.
 - `yellow`, `lime` and `orange` keep their status meaning in any product picture, always with a text label.
 - One palette in light and dark mode. Set `color-scheme: light`.
+- Demo buttons are `yellow`, except on a `yellow` section, where they are white.
 - No gradients, blurred shadows, glass effects, pastels or beige backgrounds.
 
 ### Theme file
 
-Put this in `src/app.css`:
+The theme and utilities live in `src/app.css`; that file is the source of truth.
 
-```css
-@import 'tailwindcss';
-@import '@fontsource/archivo-black';
-@import '@fontsource-variable/archivo';
-
-@theme {
-	--color-ink: #111111;
-	--color-pink: #ff6fb5;
-	--color-yellow: #ffe14a;
-	--color-lime: #b6ff3c;
-	--color-cyan: #4dd8ff;
-	--color-orange: #ff7a1a;
-	--font-display: 'Archivo Black', Impact, sans-serif;
-	--font-sans: 'Archivo Variable', system-ui, sans-serif;
-}
-
-:root {
-	color-scheme: light;
-}
-
-body {
-	background: #ffffff;
-	color: var(--color-ink);
-	font-family: var(--font-sans);
-	font-size: 1.0625rem;
-	line-height: 1.55;
-}
-
-@utility brutal {
-	border: 3px solid var(--color-ink);
-	border-radius: 4px;
-	box-shadow: 6px 6px 0 var(--color-ink);
-}
-
-@utility brutal-sm {
-	border: 2px solid var(--color-ink);
-	border-radius: 4px;
-	box-shadow: 3px 3px 0 var(--color-ink);
-}
-
-@utility press {
-	transition:
-		transform 120ms,
-		box-shadow 120ms;
-	&:hover {
-		transform: translate(2px, 2px);
-		box-shadow: 4px 4px 0 var(--color-ink);
-	}
-	&:active {
-		transform: translate(6px, 6px);
-		box-shadow: 0 0 0 var(--color-ink);
-	}
-}
-
-:focus-visible {
-	outline: 4px solid var(--color-ink);
-	outline-offset: 3px;
-}
-.on-ink :focus-visible {
-	outline-color: var(--color-yellow);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation: none !important;
-		transition: none !important;
-	}
-}
-```
+- `brutal` and `brutal-sm` give the outline and hard shadow. Each sets `--drop`, the shadow depth.
+- `press` makes a button sink on hover and click. It reads `--drop`, so use it with one of the two above.
+- `title-hero` and `title-section` set the display type.
+- Add `on-ink` to any `ink` block so its focus outline turns yellow.
 
 ### Type
 
@@ -122,7 +56,7 @@ body {
 - Section titles: `font-display`, `clamp(2rem, 5vw, 3.5rem)`, line height 1.
 - Card titles: `text-xl font-extrabold`. Body: 17px, under 65 characters a line. Nothing under 14px.
 - Sentence case everywhere. No all-caps labels and no numbered eyebrows such as 01, 02, 03.
-- Check that the ₦ sign looks right in the chosen fonts.
+- Archivo Black has no ₦ sign. Set every price in `font-sans` at a heavy weight, never in `font-display`.
 
 ### Shape and layout
 
@@ -184,7 +118,7 @@ Use this sample chat, marked as a sample:
 
 ## Contact details
 
-If `whatsapp` in `site.js` is empty, demo buttons go to `#contact`, which shows a dashed box saying "WhatsApp number to be added". Never make up a number or email. Once it is filled in, buttons open `https://wa.me/<number>` with a short message ready to send. Before launch, tell the user about any placeholder still showing.
+If `whatsapp` in `site.ts` is empty, demo buttons go to `#contact`, which shows a dashed box saying "WhatsApp number to be added". Never make up a number or email. Once it is filled in, buttons open `https://wa.me/<number>` with a short message ready to send. Before launch, tell the user about any placeholder still showing.
 
 ## Accessibility
 
