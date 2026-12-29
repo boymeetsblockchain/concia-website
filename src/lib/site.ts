@@ -5,10 +5,11 @@ export const site = {
 	tagline: ['Every guest answered.', 'Every booking held.'],
 	description:
 		'Concia is the AI front desk for short-let apartments and small hotels. It answers guests on WhatsApp, holds their dates and confirms payment.',
-	/** Digits only, with country code. Leave empty until the real number is known. */
-	whatsapp: '',
-	/** Leave empty until the real address is known. */
-	email: '',
+	/** Digits only, with country code and no leading 0, as wa.me needs. */
+	whatsapp: '2348141889944',
+	/** The same number, as people read it. */
+	whatsappDisplay: '+234 814 188 9944',
+	email: 'contact@concia.com',
 	demoMessage: "Hi, I'd like to book a demo of Concia."
 };
 

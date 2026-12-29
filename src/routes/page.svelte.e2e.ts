@@ -101,3 +101,21 @@ test.describe('without JavaScript', () => {
 		await expect(page.getByRole('button')).toHaveCount(0);
 	});
 });
+
+test('every demo button opens WhatsApp, and the footer has the contact details', async ({
+	page
+}) => {
+	await page.goto('/');
+	const demos = page.getByRole('link', { name: 'Book a demo' });
+	await expect(demos).toHaveCount(3);
+	for (const demo of await demos.all()) {
+		await expect(demo).toHaveAttribute('href', /^https:\/\/wa\.me\/2348141889944\?text=Hi/);
+	}
+	const footer = page.getByRole('contentinfo');
+	await expect(footer.getByRole('link', { name: '+234 814 188 9944' })).toBeVisible();
+	await expect(footer.getByRole('link', { name: 'contact@concia.com' })).toHaveAttribute(
+		'href',
+		'mailto:contact@concia.com'
+	);
+	await expect(page.getByText('to be added')).toHaveCount(0);
+});

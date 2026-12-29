@@ -12,7 +12,7 @@
 					href={demoHref}
 					class="inline-flex min-h-11 items-center text-xl font-semibold underline"
 				>
-					Message us on WhatsApp
+					WhatsApp {site.whatsappDisplay}
 				</a>
 			{:else}
 				<p class="inline-block border border-dashed border-white p-6 text-xl font-medium">
@@ -20,8 +20,11 @@
 				</p>
 			{/if}
 			{#if site.email}
-				<p class="mt-4">
-					<a href="mailto:{site.email}" class="inline-flex min-h-11 items-center underline">
+				<p class="mt-2">
+					<a
+						href="mailto:{site.email}"
+						class="inline-flex min-h-11 items-center text-xl font-semibold underline"
+					>
 						{site.email}
 					</a>
 				</p>
