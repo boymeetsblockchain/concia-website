@@ -126,6 +126,8 @@ Use this sample chat, marked as a sample:
 
 If `whatsapp` in `site.ts` is empty, demo buttons go to `#contact`, which shows a dashed box saying "WhatsApp number to be added". Never make up a number or email. Once it is filled in, buttons open `https://wa.me/<number>` with a short message ready to send. Before launch, tell the user about any placeholder still showing.
 
+`url` in `site.ts` is the live address. While it is empty, the page leaves out its canonical link and preview image (`static/og.png`). Never guess the domain.
+
 The `/privacy` page lists what is still "To be added". Fill it only with facts the user gives you, then remove its `noindex` tag.
 
 ## Accessibility

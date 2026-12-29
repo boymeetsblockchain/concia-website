@@ -5,6 +5,8 @@ export const site = {
 	tagline: ['Every guest answered.', 'Every booking held.'],
 	description:
 		'Concia is the AI front desk for short-let apartments and small hotels. It answers guests on WhatsApp, holds their dates and confirms payment.',
+	/** The live address, such as https://example.com, with no slash at the end. Link previews need it. */
+	url: '',
 	/** Digits only, with country code and no leading 0, as wa.me needs. */
 	whatsapp: '2348141889944',
 	/** The same number, as people read it. */

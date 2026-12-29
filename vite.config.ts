@@ -16,7 +16,10 @@ export default defineConfig({
 			},
 
 			// Every page is prerendered, so the build is plain files that any static host can serve.
-			adapter: adapter()
+			adapter: adapter(),
+
+			// 404.html is served from any depth, such as /a/b, so its files need absolute paths.
+			paths: { relative: false }
 		})
 	]
 });

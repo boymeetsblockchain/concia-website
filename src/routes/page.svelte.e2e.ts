@@ -29,7 +29,7 @@ test('the hero chat and the booked nights move together', async ({ page }) => {
 	expect(errors).toEqual([]);
 });
 
-for (const path of ['/', '/privacy']) {
+for (const path of ['/', '/privacy', '/404']) {
 	for (const width of [320, 375, 768, 1024, 1280]) {
 		test(`nothing scrolls sideways on ${path} at ${width}px`, async ({ page }) => {
 			await page.setViewportSize({ width, height: 800 });
@@ -118,4 +118,11 @@ test('every demo button opens WhatsApp, and the footer has the contact details',
 		'mailto:contact@concia.com'
 	);
 	await expect(page.getByText('to be added')).toHaveCount(0);
+});
+
+test('the not found page leads back home', async ({ page }) => {
+	await page.goto('/404');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page doesn’t exist.');
+	await page.getByRole('link', { name: 'Go to the home page' }).click();
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('Every guest answered.');
 });
