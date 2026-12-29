@@ -2,7 +2,7 @@
 	import KeyIcon from './KeyIcon.svelte';
 	import Section from './Section.svelte';
 
-	// Fills match the room panel in the hero: free, held, paid.
+	// Fills match the nights in the hero: free, held, paid.
 	const steps = [
 		{
 			title: 'Guest asks',

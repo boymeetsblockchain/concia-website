@@ -34,7 +34,7 @@ Swiss, in the tradition of the International Typographic Style: a strict grid, o
 - Green is the only colour. Don't add another accent, a tint of green or a gradient.
 - Text on `green` is `ink`, never white: white on this green is only about 2:1. Never set green text on white.
 - Text on `ink` is white. Text on `white` and `mist` is `ink` or `grey`.
-- Room status is always a fill plus words: `mist` "Free", `ink` "Held for 30 min", `green` "Paid".
+- Room status is always a fill plus words: `mist` "Free" (white when the panel behind is `mist`), `ink` "Held for 30 min", `green` "Paid".
 - "Needs a person" is an `ink` fill plus words. Never show it in green, which means all is well.
 - The green is a nod to where guests chat, not a claim to be WhatsApp. Keep the disclaimer in the footer, and never pair the green with WhatsApp's logo, bubbles or ticks.
 - Most sections are white. Use a full `green` section once per page, for the final call.
@@ -54,7 +54,7 @@ The theme and utilities live in `src/app.css`; that file is the source of truth.
 ### Type
 
 - One family, Archivo, in three weights: 600 for titles, names and buttons, 500 for emphasis, 400 for text. Make hierarchy with size and position before weight.
-- Hero title: `title-hero`. Each sentence of the tagline fits on one line from tablet up.
+- Hero title: `title-hero`. Each sentence of the tagline starts on its own line.
 - Section titles: `title-section`. Item titles: `text-xl font-semibold`.
 - Body: 17px, under 65 characters a line. Nothing under 14px.
 - Large type has tight tracking. Body text has none.
@@ -88,7 +88,9 @@ The theme and utilities live in `src/app.css`; that file is the source of truth.
 
 ### The hero chat
 
-This is the one memorable feature. Put a chat, set as a plain two-column transcript, beside a flat poster-like panel for the 2-bed with a large key pictogram. Three buttons, "Guest asks", "Dates held" and "Paid", move both together: the panel goes from `mist` "Free" to `ink` "Held for 30 min" to `green` "Paid". Start on "Dates held" so the picture makes sense before anyone taps. It must be readable without JavaScript.
+This is the one memorable feature. The headline, sentence and button sit in columns 1 to 6. In columns 7 to 12, one `mist` panel holds three step buttons, the 2-bed's week as a row of nights, and the chat. The buttons, "Guest asks", "Dates held" and "Paid", move the nights and the chat together: Friday and Saturday go from white "Free" to `ink` "Held for 30 min" to `green` "Paid". Start on "Paid", so the whole story and the green show before anyone taps. It must be readable without JavaScript, and most of it should show on a laptop without scrolling.
+
+Messages are flat square blocks, guest on the left in `ink` and Concia on the right in white. No tails, ticks or green messages, so it never looks like WhatsApp. No large decorative pictures here.
 
 Use this sample chat, marked as a sample:
 

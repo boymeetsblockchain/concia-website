@@ -7,11 +7,14 @@
 <header class="frame flex items-center justify-between gap-6 py-4 lg:grid-swiss">
 	<a
 		href={resolve('/')}
-		class="flex min-h-11 items-center text-2xl font-semibold tracking-tight lg:col-span-4"
+		class="flex min-h-11 items-center text-2xl font-semibold tracking-tight lg:col-span-6"
 	>
 		{site.name}
 	</a>
-	<nav aria-label="Main" class="ml-auto hidden gap-7 md:flex lg:col-span-6 lg:ml-0">
+	<nav
+		aria-label="Main"
+		class="ml-auto hidden gap-7 md:flex lg:col-span-4 lg:ml-0 lg:gap-5 xl:gap-7"
+	>
 		{#each nav as { label, href } (href)}
 			<a
 				{href}

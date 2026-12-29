@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('the hero chat and the room panel move together', async ({ page }) => {
+test('the hero chat and the booked nights move together', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
 	page.on('pageerror', (error) => errors.push(error.message));
@@ -11,16 +11,17 @@ test('the hero chat and the room panel move together', async ({ page }) => {
 	const paidMessage = hero.getByRole('listitem').filter({ hasText: 'Payment received.' });
 	const linkMessage = hero.getByRole('listitem').filter({ hasText: 'secure payment link' });
 
-	await expect(button('Dates held')).toHaveAttribute('aria-pressed', 'true');
-	await expect(page.getByText('Held for 30 min', { exact: true })).toBeVisible();
-	await expect(paidMessage).toBeHidden();
-
-	await button('Paid').focus();
-	await page.keyboard.press('Enter');
 	await expect(button('Paid')).toHaveAttribute('aria-pressed', 'true');
-	await expect(button('Dates held')).toHaveAttribute('aria-pressed', 'false');
 	await expect(paidMessage).toBeVisible();
-	await expect(page.getByRole('status')).toContainText('2-bed: Paid');
+
+	await button('Dates held').focus();
+	await page.keyboard.press('Enter');
+	await expect(button('Dates held')).toHaveAttribute('aria-pressed', 'true');
+	await expect(button('Paid')).toHaveAttribute('aria-pressed', 'false');
+	await expect(paidMessage).toBeHidden();
+	await expect(linkMessage).toBeVisible();
+	await expect(hero.getByText('Until 11:14pm', { exact: true })).toBeVisible();
+	await expect(page.getByRole('status')).toContainText('2-bed: Held for 30 min');
 
 	await button('Guest asks').click();
 	await expect(linkMessage).toBeHidden();
@@ -69,6 +70,16 @@ test('headings never skip a level', async ({ page }) => {
 	levels.forEach((level, i) => expect(level - (levels[i - 1] ?? 0)).toBeLessThanOrEqual(1));
 });
 
+test('a laptop window shows the demo button and the booked nights without scrolling', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1536, height: 696 });
+	await page.goto('/');
+	const hero = page.getByRole('region', { name: 'Every guest answered.' });
+	await expect(hero.getByRole('link', { name: 'Book a demo' })).toBeInViewport({ ratio: 1 });
+	await expect(hero.getByText('₦180,000', { exact: true })).toBeInViewport({ ratio: 1 });
+});
+
 test('the first phone screen has the tagline, the description and the demo button', async ({
 	page
 }) => {
@@ -86,7 +97,7 @@ test.describe('without JavaScript', () => {
 	test('the chat is readable and the dead buttons are gone', async ({ page }) => {
 		await page.goto('/');
 		await expect(page.getByText('₦180,000 for 2 nights')).toBeVisible();
-		await expect(page.getByText('Held for 30 min', { exact: true })).toBeVisible();
+		await expect(page.getByText('Payment received.')).toBeVisible();
 		await expect(page.getByRole('button')).toHaveCount(0);
 	});
 });
