@@ -19,23 +19,26 @@ Concia is an AI front desk on WhatsApp for short-let apartments and small hotels
 
 ## The look
 
-Swiss, in the tradition of the International Typographic Style: a strict grid, one grotesque typeface, a lot of white space and one strong red. Type, alignment and scale do the work. If something is only there as decoration, remove it.
+Swiss, in the tradition of the International Typographic Style: a strict grid, one grotesque typeface, a lot of white space and one strong green. Type, alignment and scale do the work. If something is only there as decoration, remove it.
 
 ### Colours
 
-| Token   | Hex       | Use                                                            |
-| ------- | --------- | -------------------------------------------------------------- |
-| `ink`   | `#000000` | Text, rules, the footer, and rooms that are paid               |
-| `white` | `#ffffff` | The page                                                       |
-| `red`   | `#d91f11` | Waiting on someone: demo buttons, held dates, "needs a person" |
-| `mist`  | `#efefef` | Quiet panels, and rooms that are free                          |
-| `grey`  | `#595959` | Secondary text on white or `mist`. Never on `red` or `ink`     |
+| Token   | Hex       | Use                                                              |
+| ------- | --------- | ---------------------------------------------------------------- |
+| `ink`   | `#000000` | Text, rules, the footer, and dates that are held                 |
+| `white` | `#ffffff` | The page                                                         |
+| `green` | `#25d366` | WhatsApp green. Go and confirmed: demo buttons and paid bookings |
+| `mist`  | `#efefef` | Quiet panels, and rooms that are free                            |
+| `grey`  | `#595959` | Secondary text on white or `mist`. Never on `green` or `ink`     |
 
-- Red is the only colour. Don't add another accent, a tint of red or a gradient.
-- Text on `red` and `ink` is white. Text on `white` and `mist` is `ink` or `grey`.
-- Room status is always a fill plus words: `mist` "Free", `red` "Held for 30 min", `ink` "Paid".
-- Most sections are white. Use a full `red` section once per page, for the final call.
-- Demo buttons are `red`, except on a `red` or `ink` section, where they are white.
+- Green is the only colour. Don't add another accent, a tint of green or a gradient.
+- Text on `green` is `ink`, never white: white on this green is only about 2:1. Never set green text on white.
+- Text on `ink` is white. Text on `white` and `mist` is `ink` or `grey`.
+- Room status is always a fill plus words: `mist` "Free", `ink` "Held for 30 min", `green` "Paid".
+- "Needs a person" is an `ink` fill plus words. Never show it in green, which means all is well.
+- The green is a nod to where guests chat, not a claim to be WhatsApp. Keep the disclaimer in the footer, and never pair the green with WhatsApp's logo, bubbles or ticks.
+- Most sections are white. Use a full `green` section once per page, for the final call.
+- Demo buttons are `green`, except on a `green` section, where they are `ink`.
 - One palette in light and dark mode. Set `color-scheme: light`.
 - No shadows, rounded corners, glass effects, textures or beige backgrounds.
 
@@ -46,7 +49,7 @@ The theme and utilities live in `src/app.css`; that file is the source of truth.
 - `frame` sets the page width and side padding. The header, every section and the footer use it, so their left edges line up.
 - `grid-swiss` is 12 columns from 1024px up and one column below. Place children with `lg:col-span-*`.
 - `title-hero` and `title-section` set the large type.
-- Add `on-dark` to any `red` or `ink` block so its focus outline turns white.
+- Add `on-dark` to any `ink` block so its focus outline turns white.
 
 ### Type
 
@@ -80,12 +83,12 @@ The theme and utilities live in `src/app.css`; that file is the source of truth.
 | House rules         | White  | It never invents a price, accepts a payment screenshot or double-books, and it hands difficult chats to staff          |
 | Getting started     | Mist   | Share details, connect WhatsApp and Paystack, test together, go live with staff approving replies                      |
 | Questions           | White  | Uses `<details>`; see below                                                                                            |
-| Final call          | Red    | One line and the demo button                                                                                           |
+| Final call          | Green  | One line and the demo button                                                                                           |
 | Footer              | Ink    | Contact, privacy link, WhatsApp disclaimer                                                                             |
 
 ### The hero chat
 
-This is the one memorable feature. Put a chat, set as a plain two-column transcript, beside a flat poster-like panel for the 2-bed with a large key pictogram. Three buttons, "Guest asks", "Dates held" and "Paid", move both together: the panel goes from `mist` "Free" to `red` "Held for 30 min" to `ink` "Paid". Start on "Dates held" so the picture makes sense before anyone taps. It must be readable without JavaScript.
+This is the one memorable feature. Put a chat, set as a plain two-column transcript, beside a flat poster-like panel for the 2-bed with a large key pictogram. Three buttons, "Guest asks", "Dates held" and "Paid", move both together: the panel goes from `mist` "Free" to `ink` "Held for 30 min" to `green` "Paid". Start on "Dates held" so the picture makes sense before anyone taps. It must be readable without JavaScript.
 
 Use this sample chat, marked as a sample:
 

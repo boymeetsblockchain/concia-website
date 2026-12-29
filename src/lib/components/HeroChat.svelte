@@ -4,8 +4,8 @@
 
 	const stages = [
 		{ label: 'Guest asks', shown: 2, tone: 'mist', status: 'Free' },
-		{ label: 'Dates held', shown: 4, tone: 'red', status: 'Held for 30 min' },
-		{ label: 'Paid', shown: 5, tone: 'ink', status: 'Paid' }
+		{ label: 'Dates held', shown: 4, tone: 'ink', status: 'Held for 30 min' },
+		{ label: 'Paid', shown: 5, tone: 'green', status: 'Paid' }
 	] as const;
 
 	const messages = [

@@ -5,12 +5,12 @@
 		room: string;
 		/** The one status that matters, shown in words as well as colour. */
 		status: string;
-		tone: 'mist' | 'red' | 'ink';
+		tone: 'mist' | 'ink' | 'green';
 	}
 
 	let { room, status, tone }: Props = $props();
 
-	const tones = { mist: 'bg-mist text-ink', red: 'bg-red text-white', ink: 'bg-ink text-white' };
+	const tones = { mist: 'bg-mist text-ink', ink: 'bg-ink text-white', green: 'bg-green text-ink' };
 </script>
 
 <div

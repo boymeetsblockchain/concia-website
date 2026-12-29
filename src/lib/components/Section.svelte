@@ -4,7 +4,7 @@
 	interface Props {
 		id: string;
 		title: string;
-		tone?: 'white' | 'mist' | 'red' | 'ink';
+		tone?: 'white' | 'mist' | 'green' | 'ink';
 		children?: Snippet;
 	}
 
@@ -13,7 +13,7 @@
 	const tones = {
 		white: 'bg-white',
 		mist: 'bg-mist',
-		red: 'on-dark bg-red text-white',
+		green: 'bg-green',
 		ink: 'on-dark bg-ink text-white'
 	};
 </script>
