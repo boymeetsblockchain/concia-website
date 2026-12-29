@@ -1,16 +1,12 @@
 @import 'tailwindcss';
-@import '@fontsource/archivo-black';
 @import '@fontsource-variable/archivo';
 
 @theme {
-	--color-ink: #111111;
-	--color-pink: #ff6fb5;
-	--color-yellow: #ffe14a;
-	--color-lime: #b6ff3c;
-	--color-cyan: #4dd8ff;
-	--color-orange: #ff7a1a;
-	--font-display: 'Archivo Black', Impact, sans-serif;
-	--font-sans: 'Archivo Variable', system-ui, sans-serif;
+	--color-ink: #000000;
+	--color-red: #d91f11;
+	--color-mist: #efefef;
+	--color-grey: #595959;
+	--font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 
 :root {
@@ -26,60 +22,49 @@ body {
 	color: var(--color-ink);
 	font-family: var(--font-sans);
 	font-size: 1.0625rem;
-	line-height: 1.55;
+	line-height: 1.5;
 }
 
-/* --drop is the shadow depth. `press` reads it, so every size sinks by the right amount. */
-@utility brutal {
-	--drop: 6px;
-	border: 3px solid var(--color-ink);
-	border-radius: 4px;
-	box-shadow: var(--drop) var(--drop) 0 var(--color-ink);
-}
-
-@utility brutal-sm {
-	--drop: 3px;
-	border: 2px solid var(--color-ink);
-	border-radius: 4px;
-	box-shadow: var(--drop) var(--drop) 0 var(--color-ink);
-}
-
-@utility press {
-	transition:
-		transform 120ms,
-		box-shadow 120ms;
-	@media (hover: hover) {
-		&:hover {
-			transform: translate(calc(var(--drop) / 3), calc(var(--drop) / 3));
-			box-shadow: calc(var(--drop) * 2 / 3) calc(var(--drop) * 2 / 3) 0 var(--color-ink);
-		}
+/* The page frame. Every section, the header and the footer share it, so left edges line up. */
+@utility frame {
+	margin-inline: auto;
+	max-width: 80rem;
+	padding-inline: 1.25rem;
+	@media (width >= 48rem) {
+		padding-inline: 2.5rem;
 	}
-	&:active {
-		transform: translate(var(--drop), var(--drop));
-		box-shadow: 0 0 0 var(--color-ink);
+}
+
+/* 12 columns on desktop, one on small screens. Place children with lg:col-span-*. */
+@utility grid-swiss {
+	display: grid;
+	column-gap: 1.5rem;
+	@media (width >= 64rem) {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
 	}
 }
 
 @utility title-hero {
-	font-family: var(--font-display);
-	font-size: clamp(2.75rem, 7.8vw, 5.75rem);
-	line-height: 1;
-	letter-spacing: -0.025em;
+	font-size: clamp(2.75rem, 8.2vw, 6.75rem);
+	font-weight: 600;
+	line-height: 0.98;
+	letter-spacing: -0.04em;
+	word-spacing: 0.05em;
 }
 
 @utility title-section {
-	font-family: var(--font-display);
-	font-size: clamp(2rem, 5vw, 3.5rem);
-	line-height: 1;
-	letter-spacing: -0.01em;
+	font-size: clamp(2rem, 4vw, 3.25rem);
+	font-weight: 600;
+	line-height: 1.05;
+	letter-spacing: -0.035em;
 }
 
 :focus-visible {
-	outline: 4px solid var(--color-ink);
+	outline: 3px solid var(--color-ink);
 	outline-offset: 3px;
 }
-.on-ink :focus-visible {
-	outline-color: var(--color-yellow);
+.on-dark :focus-visible {
+	outline-color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,15 +14,15 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={site.description} />
-	<meta name="theme-color" content="#ff6fb5" />
+	<meta name="theme-color" content="#ffffff" />
 </svelte:head>
 
 <SiteHeader />
 <main>
 	<Hero />
 	<!-- Headings only for now, so the header links have somewhere to land. -->
-	<Section id="how-it-works" tone="cyan" title="How it works" />
-	<Section id="house-rules" tone="lime" title="House rules" />
-	<Section id="questions" tone="white" title="Questions" />
+	<Section id="how-it-works" title="How it works" />
+	<Section id="house-rules" title="House rules" />
+	<Section id="questions" title="Questions" />
 </main>
 <SiteFooter />

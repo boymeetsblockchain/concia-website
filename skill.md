@@ -1,6 +1,6 @@
 ---
 name: concia-website
-description: Build or change the public Concia marketing website in SvelteKit with its bright neo-brutalist design. Use for any page, section, copy or styling on that site, not for the owner dashboard.
+description: Build or change the public Concia marketing website in SvelteKit with its clean Swiss design. Use for any page, section, copy or styling on that site, not for the owner dashboard.
 ---
 
 # Concia website
@@ -14,77 +14,78 @@ Concia is an AI front desk on WhatsApp for short-let apartments and small hotels
 1. If the project exists, read `package.json`, `src/app.css` and `src/lib/site.ts`, and follow what is there.
 2. The project lives at the repo root: SvelteKit 3, Svelte 5, Tailwind CSS v4 and `adapter-static`. Every page is prerendered.
 3. Use Svelte 5 runes, snippets and `onclick`. Never use `export let`, `$:` or `on:click`.
-4. Self-host fonts with Fontsource: `@fontsource/archivo-black` for headings and `@fontsource-variable/archivo` for everything else.
+4. Self-host the one font with Fontsource: `@fontsource-variable/archivo`. Don't add a second family.
 5. Keep the name, WhatsApp number, email and demo link in `src/lib/site.ts`. Never hard-code them in a section.
 
 ## The look
 
-Loud, flat and friendly, like a stack of bright luggage tags. Thick black outlines, hard shadows, huge type, full-width blocks of colour.
+Swiss, in the tradition of the International Typographic Style: a strict grid, one grotesque typeface, a lot of white space and one strong red. Type, alignment and scale do the work. If something is only there as decoration, remove it.
 
 ### Colours
 
-| Token    | Hex       | Use                                   |
-| -------- | --------- | ------------------------------------- |
-| `ink`    | `#111111` | Text, outlines, shadows, footer       |
-| `white`  | `#ffffff` | Cards, inputs, chat bubbles           |
-| `pink`   | `#ff6fb5` | Hero and the brand's lead colour      |
-| `yellow` | `#ffe14a` | Main buttons, and dates that are held |
-| `lime`   | `#b6ff3c` | Paid, confirmed, success              |
-| `cyan`   | `#4dd8ff` | How it works, information             |
-| `orange` | `#ff7a1a` | Needs a person, problems              |
+| Token   | Hex       | Use                                                            |
+| ------- | --------- | -------------------------------------------------------------- |
+| `ink`   | `#000000` | Text, rules, the footer, and rooms that are paid               |
+| `white` | `#ffffff` | The page                                                       |
+| `red`   | `#d91f11` | Waiting on someone: demo buttons, held dates, "needs a person" |
+| `mist`  | `#efefef` | Quiet panels, and rooms that are free                          |
+| `grey`  | `#595959` | Secondary text on white or `mist`. Never on `red` or `ink`     |
 
-- Text on every bright colour is `ink`, never white. White text appears only on `ink`.
-- Give each section one background colour. Neighbouring sections never share a colour.
-- Inside a section, use white plus at most two accents.
-- `yellow`, `lime` and `orange` keep their status meaning in any product picture, always with a text label.
+- Red is the only colour. Don't add another accent, a tint of red or a gradient.
+- Text on `red` and `ink` is white. Text on `white` and `mist` is `ink` or `grey`.
+- Room status is always a fill plus words: `mist` "Free", `red` "Held for 30 min", `ink` "Paid".
+- Most sections are white. Use a full `red` section once per page, for the final call.
+- Demo buttons are `red`, except on a `red` or `ink` section, where they are white.
 - One palette in light and dark mode. Set `color-scheme: light`.
-- Demo buttons are `yellow`, except on a `yellow` section, where they are white.
-- No gradients, blurred shadows, glass effects, pastels or beige backgrounds.
+- No shadows, rounded corners, glass effects, textures or beige backgrounds.
 
 ### Theme file
 
 The theme and utilities live in `src/app.css`; that file is the source of truth.
 
-- `brutal` and `brutal-sm` give the outline and hard shadow. Each sets `--drop`, the shadow depth.
-- `press` makes a button sink on hover and click. It reads `--drop`, so use it with one of the two above.
-- `title-hero` and `title-section` set the display type.
-- Add `on-ink` to any `ink` block so its focus outline turns yellow.
+- `frame` sets the page width and side padding. The header, every section and the footer use it, so their left edges line up.
+- `grid-swiss` is 12 columns from 1024px up and one column below. Place children with `lg:col-span-*`.
+- `title-hero` and `title-section` set the large type.
+- Add `on-dark` to any `red` or `ink` block so its focus outline turns white.
 
 ### Type
 
-- Hero title: `font-display`, `clamp(2.75rem, 7.8vw, 5.75rem)`, line height 1, so descenders clear the next line. Sized so each sentence of the tagline fits on one line from tablet up.
-- Section titles: `font-display`, `clamp(2rem, 5vw, 3.5rem)`, line height 1.
-- Card titles: `text-xl font-extrabold`. Body: 17px, under 65 characters a line. Nothing under 14px.
+- One family, Archivo, in three weights: 600 for titles, names and buttons, 500 for emphasis, 400 for text. Make hierarchy with size and position before weight.
+- Hero title: `title-hero`. Each sentence of the tagline fits on one line from tablet up.
+- Section titles: `title-section`. Item titles: `text-xl font-semibold`.
+- Body: 17px, under 65 characters a line. Nothing under 14px.
+- Large type has tight tracking. Body text has none.
+- Everything is flush left and ragged right. Never centre or justify text.
 - Sentence case everywhere. No all-caps labels and no numbered eyebrows such as 01, 02, 03.
-- Archivo Black has no ₦ sign. Set every price in `font-sans` at a heavy weight, never in `font-display`.
 
-### Shape and layout
+### Grid and layout
 
-- Sections run the full width, divided by a 3px `ink` border. Content sits in `max-w-6xl` with at least 20px side padding.
-- Use `py-16 md:py-24` for sections and `p-6` for cards.
-- Mix the layouts: split, wide panel, uneven grid, big list. Don't repeat three equal cards.
-- Tilt one or two decorative stickers per page by up to 3 degrees. Never tilt text people need to read or use.
-- Leave room for the hard shadow so no container cuts it off.
-- Draw pictures in HTML, CSS or simple inline SVG with thick outlines: keys, tags, a desk bell, chat bubbles. No stock photos, emoji icons or AI-looking robots.
+- Section titles sit in columns 1 to 4 and content in columns 5 to 12. `Section.svelte` does this. A wide picture may use all 12.
+- Align every edge to a column. If something is off the grid, fix it instead of nudging it.
+- Separate white sections with a 1px `ink` rule and items in a list with 1px rules. Don't put boxes around things.
+- Use `py-16 md:py-28` for sections. Leave empty columns empty.
+- Vary the layouts within the grid: a table, a big list, a split, a wide panel. Don't use rows of equal cards.
+- Pictures are flat pictograms built from circles and bars in one colour, like `KeyIcon.svelte`, or real tables and calendars set in type. No outlines-and-fill illustrations, stock photos, emoji icons or AI-looking robots.
+- Motion only answers a tap, such as a panel changing colour. Nothing animates on scroll.
 
 ## The page, in order
 
 | Section             | Colour | Content                                                                                                                |
 | ------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------- |
 | Header              | White  | Concia wordmark, 3 links, "Book a demo"                                                                                |
-| Hero                | Pink   | Tagline, one sentence, main button, and the interactive chat                                                           |
+| Hero                | White  | Tagline, one sentence, main button, and the interactive chat                                                           |
 | The missed message  | Ink    | The same 11:42pm message on two evenings: unanswered until morning, or answered, held and paid. Label it as an example |
-| How it works        | Cyan   | Guest asks, dates held, payment confirmed                                                                              |
+| How it works        | White  | Guest asks, dates held, payment confirmed                                                                              |
 | What the owner sees | White  | Mock calendar, unpaid hold, "needs a person" alert, recovered bookings                                                 |
-| House rules         | Lime   | It never invents a price, accepts a payment screenshot or double-books, and it hands difficult chats to staff          |
-| Getting started     | Yellow | Share details, connect WhatsApp and Paystack, test together, go live with staff approving replies                      |
+| House rules         | White  | It never invents a price, accepts a payment screenshot or double-books, and it hands difficult chats to staff          |
+| Getting started     | Mist   | Share details, connect WhatsApp and Paystack, test together, go live with staff approving replies                      |
 | Questions           | White  | Uses `<details>`; see below                                                                                            |
-| Final call          | Orange | One line and the demo button                                                                                           |
+| Final call          | Red    | One line and the demo button                                                                                           |
 | Footer              | Ink    | Contact, privacy link, WhatsApp disclaimer                                                                             |
 
 ### The hero chat
 
-This is the one memorable feature. Put a chat beside a rack of room keys. Three buttons, "Guest asks", "Dates held" and "Paid", move both together: the 2-bed key tag goes from white "Free" to yellow "Held for 30 min" to lime "Paid". Start on "Dates held" so the picture makes sense before anyone taps. It must be readable without JavaScript.
+This is the one memorable feature. Put a chat, set as a plain two-column transcript, beside a flat poster-like panel for the 2-bed with a large key pictogram. Three buttons, "Guest asks", "Dates held" and "Paid", move both together: the panel goes from `mist` "Free" to `red` "Held for 30 min" to `ink` "Paid". Start on "Dates held" so the picture makes sense before anyone taps. It must be readable without JavaScript.
 
 Use this sample chat, marked as a sample:
 
@@ -130,7 +131,7 @@ If `whatsapp` in `site.ts` is empty, demo buttons go to `#contact`, which shows 
 ## Done means
 
 1. `npm run build` succeeds with no warnings that affect users.
-2. Checked in a browser at 375px, 768px and 1280px: no sideways scroll, clipped shadows or overlapping text.
+2. Checked in a browser at 375px, 768px and 1280px: no sideways scroll, overlapping text or edges off the grid.
 3. Every link and button works by keyboard, and the browser console has no errors.
 4. The first phone screen shows the tagline, what Concia does and the demo button.
 5. There are no invented claims, and all placeholders have been reported to the user.

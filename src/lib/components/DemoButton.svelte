@@ -2,20 +2,20 @@
 	import { demoHref } from '#lib/site.ts';
 
 	interface Props {
-		/** Use white on a yellow section, where the usual yellow would disappear. */
-		tone?: 'yellow' | 'white';
+		/** Use white on a red or black section. */
+		tone?: 'red' | 'white';
 		size?: 'sm' | 'lg';
 	}
 
-	let { tone = 'yellow', size = 'lg' }: Props = $props();
+	let { tone = 'red', size = 'lg' }: Props = $props();
 </script>
 
 <a
 	href={demoHref}
 	class={[
-		'inline-flex press items-center justify-center font-extrabold whitespace-nowrap',
-		tone === 'yellow' ? 'bg-yellow' : 'bg-white',
-		size === 'lg' ? 'min-h-14 brutal px-7 text-xl' : 'min-h-11 brutal-sm px-4 text-base'
+		'inline-flex items-center font-semibold whitespace-nowrap transition-colors duration-150',
+		tone === 'red' ? 'bg-red text-white hover:bg-ink' : 'bg-white text-ink hover:bg-mist',
+		size === 'lg' ? 'min-h-14 px-6 text-xl' : 'min-h-11 px-4 text-base'
 	]}
 >
 	Book a demo

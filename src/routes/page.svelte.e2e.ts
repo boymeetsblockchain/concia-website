@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('the hero chat and the key tag move together', async ({ page }) => {
+test('the hero chat and the room panel move together', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
 	page.on('pageerror', (error) => errors.push(error.message));

@@ -4,26 +4,26 @@
 	interface Props {
 		id: string;
 		title: string;
-		tone: 'white' | 'ink' | 'pink' | 'yellow' | 'lime' | 'cyan' | 'orange';
+		tone?: 'white' | 'mist' | 'red' | 'ink';
 		children?: Snippet;
 	}
 
-	let { id, title, tone, children }: Props = $props();
+	let { id, title, tone = 'white', children }: Props = $props();
 
 	const tones = {
 		white: 'bg-white',
-		ink: 'on-ink bg-ink text-white',
-		pink: 'bg-pink',
-		yellow: 'bg-yellow',
-		lime: 'bg-lime',
-		cyan: 'bg-cyan',
-		orange: 'bg-orange'
+		mist: 'bg-mist',
+		red: 'on-dark bg-red text-white',
+		ink: 'on-dark bg-ink text-white'
 	};
 </script>
 
-<section {id} aria-labelledby="{id}-title" class={['border-b-3 border-ink', tones[tone]]}>
-	<div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
-		<h2 id="{id}-title" class="title-section text-balance">{title}</h2>
-		{@render children?.()}
+<!-- Title in columns 1 to 4, content in columns 5 to 12 -->
+<section {id} aria-labelledby="{id}-title" class={tones[tone]}>
+	<div class="frame">
+		<div class={['grid-swiss gap-y-10 py-16 md:py-28', tone === 'white' && 'border-t border-ink']}>
+			<h2 id="{id}-title" class="title-section text-balance lg:col-span-4">{title}</h2>
+			<div class="lg:col-span-8">{@render children?.()}</div>
+		</div>
 	</div>
 </section>

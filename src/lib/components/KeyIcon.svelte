@@ -1,17 +1,12 @@
 <script lang="ts">
-	let { class: className = 'w-6' }: { class?: string } = $props();
+	let { class: className = 'w-10' }: { class?: string } = $props();
 </script>
 
-<!-- Room key, hanging bow-up -->
-<svg viewBox="0 0 28 64" class={className} aria-hidden="true">
+<!-- Room key pictogram: a circle, a bar and two teeth. Takes the text colour. -->
+<svg viewBox="0 0 48 112" class={className} aria-hidden="true" fill="currentColor">
 	<path
-		d="M14 2a12 12 0 0 0-4 23.3V61h8v-6h6v-6h-6v-4h5v-6h-5V25.3A12 12 0 0 0 14 2zm0 7a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"
-		fill="#fff"
 		fill-rule="evenodd"
-		stroke="#111"
-		stroke-width="2.5"
-		stroke-linejoin="round"
+		d="M24 0a24 24 0 1 1 0 48 24 24 0 0 1 0-48zm0 14a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"
 	/>
-	<!-- The hook it hangs on -->
-	<circle cx="14" cy="13.5" r="2.5" fill="#ff6fb5" />
+	<path d="M18 46h12v28h14v10H30v8h14v10H30v10H18z" />
 </svg>

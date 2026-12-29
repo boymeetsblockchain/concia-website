@@ -3,66 +3,25 @@
 
 	interface Props {
 		room: string;
+		/** The one status that matters, shown in words as well as colour. */
 		status: string;
-		tone?: 'white' | 'yellow' | 'lime';
-		large?: boolean;
+		tone: 'mist' | 'red' | 'ink';
 	}
 
-	let { room, status, tone = 'white', large = false }: Props = $props();
+	let { room, status, tone }: Props = $props();
 
-	const tones = { white: 'bg-white', yellow: 'bg-yellow', lime: 'bg-lime' };
-	let hanging: HTMLElement;
-
-	/** Swings the tag on its hook, to show which key just changed. */
-	export function swing() {
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		hanging.animate(
-			[0, 7, -5, 3, -1.5, 0].map((deg) => ({ transform: `rotate(${deg}deg)` })),
-			{ duration: 700, easing: 'ease-out' }
-		);
-	}
+	const tones = { mist: 'bg-mist text-ink', red: 'bg-red text-white', ink: 'bg-ink text-white' };
 </script>
 
-<div class="flex flex-col items-center">
-	<div
-		bind:this={hanging}
-		class="flex w-full origin-[50%_14px] flex-col items-center sm:origin-[50%_27px]"
-	>
-		<KeyIcon class={large ? 'w-7 sm:w-14' : 'w-5'} />
-		<div
-			class={[
-				'w-full text-center transition-colors duration-150',
-				large ? 'tag-large -mt-1 px-4 py-3 sm:py-7' : 'tag-small -mt-0.5 px-1 py-2',
-				tones[tone]
-			]}
-		>
-			<p
-				class={large ? 'font-display text-2xl leading-tight sm:text-4xl' : 'text-sm font-extrabold'}
-			>
-				{room}
-			</p>
-			<p class={large ? 'text-lg font-extrabold' : 'text-sm'}>{status}</p>
-		</div>
+<div
+	class={[
+		'flex justify-between gap-4 p-4 transition-colors duration-200 sm:flex-col sm:p-5',
+		tones[tone]
+	]}
+>
+	<div>
+		<p class="text-5xl leading-none font-semibold tracking-tighter sm:text-6xl">{room}</p>
+		<p class="mt-2 text-xl leading-tight font-medium">{status}</p>
 	</div>
+	<KeyIcon class="w-9 sm:w-24 sm:self-end" />
 </div>
-
-<style>
-	/* Clipped top corners, like a luggage tag */
-	.tag-large,
-	.tag-small {
-		clip-path: polygon(
-			var(--cut) 0,
-			calc(100% - var(--cut)) 0,
-			100% var(--cut),
-			100% 100%,
-			0 100%,
-			0 var(--cut)
-		);
-	}
-	.tag-large {
-		--cut: 22px;
-	}
-	.tag-small {
-		--cut: 9px;
-	}
-</style>
