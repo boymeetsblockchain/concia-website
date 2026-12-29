@@ -7,8 +7,9 @@ test('the hero chat and the room panel move together', async ({ page }) => {
 	await page.goto('/');
 
 	const button = (name: string) => page.getByRole('button', { name, exact: true });
-	const paidMessage = page.getByRole('listitem').filter({ hasText: 'Payment received.' });
-	const linkMessage = page.getByRole('listitem').filter({ hasText: 'secure payment link' });
+	const hero = page.getByRole('region', { name: 'Every guest answered.' });
+	const paidMessage = hero.getByRole('listitem').filter({ hasText: 'Payment received.' });
+	const linkMessage = hero.getByRole('listitem').filter({ hasText: 'secure payment link' });
 
 	await expect(button('Dates held')).toHaveAttribute('aria-pressed', 'true');
 	await expect(page.getByText('Held for 30 min', { exact: true })).toBeVisible();
@@ -27,26 +28,56 @@ test('the hero chat and the room panel move together', async ({ page }) => {
 	expect(errors).toEqual([]);
 });
 
-for (const width of [320, 375, 768, 1280]) {
-	test(`nothing scrolls sideways at ${width}px`, async ({ page }) => {
-		await page.setViewportSize({ width, height: 800 });
-		await page.goto('/');
-		const overflow = await page.evaluate(
-			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
-		);
-		expect(overflow).toBe(0);
-	});
+for (const path of ['/', '/privacy']) {
+	for (const width of [320, 375, 768, 1024, 1280]) {
+		test(`nothing scrolls sideways on ${path} at ${width}px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto(path);
+			const overflow = await page.evaluate(
+				() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+			);
+			expect(overflow).toBe(0);
+		});
+	}
 }
+
+test('a question opens and closes from the keyboard', async ({ page }) => {
+	await page.goto('/');
+	const answer = page.getByText('Straight to your own Paystack account.');
+	await expect(answer).toBeHidden();
+	await page.locator('summary', { hasText: 'Where does the money go?' }).focus();
+	await page.keyboard.press('Enter');
+	await expect(answer).toBeVisible();
+	await page.keyboard.press('Enter');
+	await expect(answer).toBeHidden();
+});
+
+test('header links work from the privacy page', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Privacy' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+	await page.getByRole('link', { name: 'House rules' }).click();
+	await expect(page.getByRole('heading', { level: 2, name: 'House rules' })).toBeInViewport();
+});
+
+test('headings never skip a level', async ({ page }) => {
+	await page.goto('/');
+	const levels = await page
+		.locator('h1, h2, h3, h4')
+		.evaluateAll((all) => all.map((heading) => Number(heading.tagName[1])));
+	expect(levels.filter((level) => level === 1)).toHaveLength(1);
+	levels.forEach((level, i) => expect(level - (levels[i - 1] ?? 0)).toBeLessThanOrEqual(1));
+});
 
 test('the first phone screen has the tagline, the description and the demo button', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 375, height: 667 });
 	await page.goto('/');
-	const main = page.getByRole('main');
-	await expect(main.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
-	await expect(main.getByText('Concia is the AI front desk')).toBeInViewport({ ratio: 1 });
-	await expect(main.getByRole('link', { name: 'Book a demo' })).toBeInViewport({ ratio: 1 });
+	const hero = page.getByRole('region', { name: 'Every guest answered.' });
+	await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
+	await expect(hero.getByText('Concia is the AI front desk')).toBeInViewport({ ratio: 1 });
+	await expect(hero.getByRole('link', { name: 'Book a demo' })).toBeInViewport({ ratio: 1 });
 });
 
 test.describe('without JavaScript', () => {

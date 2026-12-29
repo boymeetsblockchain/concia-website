@@ -63,9 +63,9 @@ The theme and utilities live in `src/app.css`; that file is the source of truth.
 
 ### Grid and layout
 
-- Section titles sit in columns 1 to 4 and content in columns 5 to 12. `Section.svelte` does this. A wide picture may use all 12.
+- Section titles sit in columns 1 to 4 and content in columns 5 to 12. `Section.svelte` does this. Pass `wide` to give a table, line or big list all 12.
 - Align every edge to a column. If something is off the grid, fix it instead of nudging it.
-- Separate white sections with a 1px `ink` rule and items in a list with 1px rules. Don't put boxes around things.
+- `Section.svelte` draws a 1px `ink` rule between white sections that touch. Separate items in a list with 1px rules. Don't put boxes around things.
 - Use `py-16 md:py-28` for sections. Leave empty columns empty.
 - Vary the layouts within the grid: a table, a big list, a split, a wide panel. Don't use rows of equal cards.
 - Pictures are flat pictograms built from circles and bars in one colour, like `KeyIcon.svelte`, or real tables and calendars set in type. No outlines-and-fill illustrations, stock photos, emoji icons or AI-looking robots.
@@ -123,6 +123,8 @@ Use this sample chat, marked as a sample:
 ## Contact details
 
 If `whatsapp` in `site.ts` is empty, demo buttons go to `#contact`, which shows a dashed box saying "WhatsApp number to be added". Never make up a number or email. Once it is filled in, buttons open `https://wa.me/<number>` with a short message ready to send. Before launch, tell the user about any placeholder still showing.
+
+The `/privacy` page lists what is still "To be added". Fill it only with facts the user gives you, then remove its `noindex` tag.
 
 ## Accessibility
 

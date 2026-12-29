@@ -18,7 +18,7 @@ export const demoHref = site.whatsapp
 	: '#contact';
 
 export const nav = [
-	{ label: 'How it works', href: '#how-it-works' },
-	{ label: 'House rules', href: '#house-rules' },
-	{ label: 'Questions', href: '#questions' }
+	{ label: 'How it works', href: '/#how-it-works' },
+	{ label: 'House rules', href: '/#house-rules' },
+	{ label: 'Questions', href: '/#questions' }
 ];

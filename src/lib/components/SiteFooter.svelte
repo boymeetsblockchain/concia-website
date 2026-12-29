@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { demoHref, site } from '#lib/site.ts';
 </script>
 
@@ -25,7 +26,15 @@
 					</a>
 				</p>
 			{/if}
-			<p class="mt-12 text-sm">Concia is not affiliated with or endorsed by WhatsApp or Meta.</p>
+			<p class="mt-12">
+				<a
+					href={resolve('/privacy')}
+					class="inline-flex min-h-11 items-center underline underline-offset-4"
+				>
+					Privacy
+				</a>
+			</p>
+			<p class="mt-2 text-sm">Concia is not affiliated with or endorsed by WhatsApp or Meta.</p>
 		</div>
 	</div>
 </footer>
